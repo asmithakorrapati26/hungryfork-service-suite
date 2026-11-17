@@ -10,33 +10,129 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PosRouteImport } from './routes/_pos'
+import { Route as PosCartRouteImport } from './routes/_pos.cart'
+import { Route as PosKitchenRouteImport } from './routes/_pos.kitchen'
+import { Route as PosMenuRouteImport } from './routes/_pos.menu'
+import { Route as PosMenuManagementRouteImport } from './routes/_pos.menu-management'
+import { Route as PosOrdersRouteImport } from './routes/_pos.orders'
+import { Route as PosTablesRouteImport } from './routes/_pos.tables'
+import { Route as PosWaiterRouteImport } from './routes/_pos.waiter'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PosRoute = PosRouteImport.update({
+  id: '/_pos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PosCartRoute = PosCartRouteImport.update({
+  id: '/cart',
+  path: '/cart',
+  getParentRoute: () => PosRoute,
+} as any)
+const PosKitchenRoute = PosKitchenRouteImport.update({
+  id: '/kitchen',
+  path: '/kitchen',
+  getParentRoute: () => PosRoute,
+} as any)
+const PosMenuRoute = PosMenuRouteImport.update({
+  id: '/menu',
+  path: '/menu',
+  getParentRoute: () => PosRoute,
+} as any)
+const PosMenuManagementRoute = PosMenuManagementRouteImport.update({
+  id: '/menu-management',
+  path: '/menu-management',
+  getParentRoute: () => PosRoute,
+} as any)
+const PosOrdersRoute = PosOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => PosRoute,
+} as any)
+const PosTablesRoute = PosTablesRouteImport.update({
+  id: '/tables',
+  path: '/tables',
+  getParentRoute: () => PosRoute,
+} as any)
+const PosWaiterRoute = PosWaiterRouteImport.update({
+  id: '/waiter',
+  path: '/waiter',
+  getParentRoute: () => PosRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cart': typeof PosCartRoute
+  '/kitchen': typeof PosKitchenRoute
+  '/menu': typeof PosMenuRoute
+  '/menu-management': typeof PosMenuManagementRoute
+  '/orders': typeof PosOrdersRoute
+  '/tables': typeof PosTablesRoute
+  '/waiter': typeof PosWaiterRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cart': typeof PosCartRoute
+  '/kitchen': typeof PosKitchenRoute
+  '/menu': typeof PosMenuRoute
+  '/menu-management': typeof PosMenuManagementRoute
+  '/orders': typeof PosOrdersRoute
+  '/tables': typeof PosTablesRoute
+  '/waiter': typeof PosWaiterRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_pos': typeof PosRouteWithChildren
+  '/_pos/cart': typeof PosCartRoute
+  '/_pos/kitchen': typeof PosKitchenRoute
+  '/_pos/menu': typeof PosMenuRoute
+  '/_pos/menu-management': typeof PosMenuManagementRoute
+  '/_pos/orders': typeof PosOrdersRoute
+  '/_pos/tables': typeof PosTablesRoute
+  '/_pos/waiter': typeof PosWaiterRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cart'
+    | '/kitchen'
+    | '/menu'
+    | '/menu-management'
+    | '/orders'
+    | '/tables'
+    | '/waiter'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cart'
+    | '/kitchen'
+    | '/menu'
+    | '/menu-management'
+    | '/orders'
+    | '/tables'
+    | '/waiter'
+  id:
+    | '__root__'
+    | '/'
+    | '/_pos'
+    | '/_pos/cart'
+    | '/_pos/kitchen'
+    | '/_pos/menu'
+    | '/_pos/menu-management'
+    | '/_pos/orders'
+    | '/_pos/tables'
+    | '/_pos/waiter'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PosRoute: typeof PosRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +144,90 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_pos': {
+      id: '/_pos'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof PosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_pos/cart': {
+      id: '/_pos/cart'
+      path: '/cart'
+      fullPath: '/cart'
+      preLoaderRoute: typeof PosCartRouteImport
+      parentRoute: typeof PosRoute
+    }
+    '/_pos/kitchen': {
+      id: '/_pos/kitchen'
+      path: '/kitchen'
+      fullPath: '/kitchen'
+      preLoaderRoute: typeof PosKitchenRouteImport
+      parentRoute: typeof PosRoute
+    }
+    '/_pos/menu': {
+      id: '/_pos/menu'
+      path: '/menu'
+      fullPath: '/menu'
+      preLoaderRoute: typeof PosMenuRouteImport
+      parentRoute: typeof PosRoute
+    }
+    '/_pos/menu-management': {
+      id: '/_pos/menu-management'
+      path: '/menu-management'
+      fullPath: '/menu-management'
+      preLoaderRoute: typeof PosMenuManagementRouteImport
+      parentRoute: typeof PosRoute
+    }
+    '/_pos/orders': {
+      id: '/_pos/orders'
+      path: '/orders'
+      fullPath: '/orders'
+      preLoaderRoute: typeof PosOrdersRouteImport
+      parentRoute: typeof PosRoute
+    }
+    '/_pos/tables': {
+      id: '/_pos/tables'
+      path: '/tables'
+      fullPath: '/tables'
+      preLoaderRoute: typeof PosTablesRouteImport
+      parentRoute: typeof PosRoute
+    }
+    '/_pos/waiter': {
+      id: '/_pos/waiter'
+      path: '/waiter'
+      fullPath: '/waiter'
+      preLoaderRoute: typeof PosWaiterRouteImport
+      parentRoute: typeof PosRoute
+    }
   }
 }
 
+interface PosRouteChildren {
+  PosCartRoute: typeof PosCartRoute
+  PosKitchenRoute: typeof PosKitchenRoute
+  PosMenuRoute: typeof PosMenuRoute
+  PosMenuManagementRoute: typeof PosMenuManagementRoute
+  PosOrdersRoute: typeof PosOrdersRoute
+  PosTablesRoute: typeof PosTablesRoute
+  PosWaiterRoute: typeof PosWaiterRoute
+}
+
+const PosRouteChildren: PosRouteChildren = {
+  PosCartRoute: PosCartRoute,
+  PosKitchenRoute: PosKitchenRoute,
+  PosMenuRoute: PosMenuRoute,
+  PosMenuManagementRoute: PosMenuManagementRoute,
+  PosOrdersRoute: PosOrdersRoute,
+  PosTablesRoute: PosTablesRoute,
+  PosWaiterRoute: PosWaiterRoute,
+}
+
+const PosRouteWithChildren = PosRoute._addFileChildren(PosRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PosRoute: PosRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
